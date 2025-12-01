@@ -341,7 +341,6 @@ export async function getRecommendedInstitutions({
     "Getting recommended institutions",
     JSON.stringify(recommendedInstitutions),
   );
-
   const esSearch = recommendedInstitutions.map((recommendedInstitution) => {
     return {
       _index: "institutions",
@@ -373,6 +372,7 @@ export async function getRecommendedInstitutions({
           }).length,
       );
   } catch (error) {
+    console.log(error)
     logError(error);
   }
 }

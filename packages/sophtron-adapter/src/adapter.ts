@@ -20,6 +20,7 @@ import { SOPHTRON_ADAPTER_NAME } from "./constants";
 
 import SophtronClientV1 from "./apiClient.v1";
 import SophtronClient from "./apiClient.v2";
+import { institutionData } from "@repo/utils-dev-dependency/mx/testData";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function fromSophtronInstitution(ins: any): AggregatorInstitution | undefined {
@@ -214,12 +215,13 @@ export class SophtronAdapter implements WidgetAdapter {
         status = ConnectionStatus.FAILED;
         break;
       case "AccountsReady": {
-        const jobType = job.JobType.toLowerCase();
+        // const jobType = job.JobType.toLowerCase();
         if (
           singleAccountSelect &&
-          !sas_account &&
-          (jobType.indexOf("verification") >= 0 ||
-            jobType.indexOf("verify") >= 0)
+          !sas_account 
+          // &&
+          // (jobType.indexOf("verification") >= 0 ||
+          //   jobType.indexOf("verify") >= 0)
         ) {
           const accounts =
             await this.apiClientV1.getUserInstitutionAccounts(memberId);

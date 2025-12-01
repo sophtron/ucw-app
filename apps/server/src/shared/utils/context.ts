@@ -23,6 +23,16 @@ export const getPerformanceSessionIdFromContext = createContextGetter(
 
 export const getCurrentJobIdFromContext = createContextGetter("current_job_id");
 
+export const setInstitutionNameOnContext = ({
+  name,
+  req,
+}: {
+  name: string;
+  req: Request;
+}) => {
+  req.context.institutionName = name;
+};
+
 export const setAggregatorOnContext = ({
   aggregatorId,
   req,

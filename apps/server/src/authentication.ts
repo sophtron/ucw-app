@@ -35,7 +35,7 @@ export const getTokenHandler = async (req: Request, res: Response) => {
 
   const redisKey = `${req.query.userId}-${uuid}`;
 
-  await set(redisKey, authorizationHeaderToken, { EX: 60 * 5 });
+  await set(redisKey, authorizationHeaderToken, { EX: 60 * 15 });
 
   res.json({
     token: uuid,
@@ -63,7 +63,7 @@ export const tokenAuthenticationMiddleware = async (
       return;
     }
 
-    await del(redisKey);
+    // await del(redisKey);
 
     req.headers.authorization = `Bearer ${authorizationJWT}`;
 

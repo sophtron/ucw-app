@@ -5,9 +5,11 @@ export type { Aggregator };
 
 export interface Context {
   institutionId?: string;
+  institutionName?: string;
   connectionId?: string;
   current_job_id?: string;
   userId?: string;
+  token?: string;
   resolvedUserId?: string;
   aggregator?: string | null;
   jobTypes?: ComboJobTypes[];

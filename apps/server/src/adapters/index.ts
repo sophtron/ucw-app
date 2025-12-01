@@ -45,12 +45,21 @@ export class AggregatorAdapterBase {
   }
 
   async getConnectionStatus(connectionId: string): Promise<Connection> {
-    return await this.aggregatorAdapter.GetConnectionStatus(
+    const ret = await this.aggregatorAdapter.GetConnectionStatus(
       connectionId,
       this.context.current_job_id,
       this.context.singleAccountSelect,
       this.getUserId(),
     );
+    if(ret.postMessageEventData){
+      if(ret.postMessageEventData.memberConnected){
+        ret.postMessageEventData.memberConnected.institutionName = this.context.institutionName;
+      }
+      if(ret.postMessageEventData.memberStatusUpdate){
+        ret.postMessageEventData.memberStatusUpdate.institutionName = this.context.institutionName;
+      }
+    }
+    return ret;
   }
 
   async createConnection(

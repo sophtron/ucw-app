@@ -52,7 +52,9 @@ const Widget = ({
             metadata,
             type,
           };
-
+          if((window as any).onPostMessage){
+            (window as any).onPostMessage(payload)
+          }
           if (window.parent) {
             window.parent.postMessage(payload, { targetOrigin });
           }

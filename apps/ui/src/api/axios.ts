@@ -5,6 +5,7 @@ const validateStatus = (status: number) => {
 };
 
 const configuredAxios = axios.create({
+  baseURL: (window as any).hostUrl,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",
@@ -22,7 +23,6 @@ const successCallback = (response: AxiosResponse) => {
   if (response.headers.meta) {
     meta = response.headers.meta;
   }
-
   return response;
 };
 
@@ -30,7 +30,6 @@ const requestCallback = (request: InternalAxiosRequestConfig) => {
   if (meta) {
     request.headers.meta = meta;
   }
-
   return request;
 };
 

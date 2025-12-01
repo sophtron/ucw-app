@@ -3,26 +3,28 @@ import { instrumentation } from "./api/api";
 import "./App.css";
 import { useErrorBoundary, withErrorBoundary } from "react-error-boundary";
 import Widget from "./Widget";
-import { ComboJobTypes } from "@repo/utils";
+// import { ComboJobTypes } from "@repo/utils";
 
 // eslint-disable-next-line react-refresh/only-export-components
-const App = () => {
+const App = ({userId, token, jobTypes, singleAccountSelect, institutionId, connectionId, aggregator, aggregatorOverride} : any) => {
   const [instrumentationFinished, setInstrumentationFinished] = useState(false);
 
   const queryParams = new URLSearchParams(window.location.search);
 
-  const connectionId = queryParams.get("connectionId") as string;
-  const aggregator = queryParams.get("aggregator") as string;
-  const jobTypes = queryParams.get("jobTypes")?.split(",") as ComboJobTypes[];
-  const institutionId = queryParams.get("institutionId") as string;
-  const userId = queryParams.get("userId") as string;
-  const singleAccountSelect =
-    queryParams.get("singleAccountSelect") !== "false";
-  const aggregatorOverride = queryParams.get("aggregatorOverride");
+  // const connectionId = queryParams.get("connectionId") as string;
+  // const institutionId = queryParams.get("institutionId") as string;
+  // const aggregator = queryParams.get("aggregator") as string;
+  // const jobTypes = queryParams.get("jobTypes")?.split(",") as ComboJobTypes[];
+  // const userId = queryParams.get("userId") as string;
+  // const token = queryParams.get("token") as string;
+  // const singleAccountSelect =
+  //   queryParams.get("singleAccountSelect") !== "false";
+  // const aggregatorOverride = queryParams.get("aggregatorOverride");
   const targetOrigin = queryParams.get("targetOrigin") || undefined;
 
   const instrumentationProps = {
-    userId: userId,
+    userId,
+    token,
     current_member_guid: connectionId,
     current_aggregator: aggregator,
     jobTypes,

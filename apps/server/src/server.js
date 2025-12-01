@@ -22,6 +22,12 @@ import cors from "cors";
 import usePerformanceEndpoints from "./aggregatorPerformanceMeasuring/usePerformanceEndpoints";
 import { contextHandler } from "./infra/context";
 
+import { instrumentationHandler } from "./connect/instrumentationEndpoints";
+import {
+  INSTRUMENTATION_URL,
+} from "@repo/utils";
+
+
 process.on("unhandledRejection", (error) => {
   _error(`unhandledRejection: ${error.message}`, error);
 });
@@ -66,7 +72,7 @@ setPerformanceSyncSchedule().then(() => {
 initializePerformanceAndCleanup().catch((error) => {
   _error("Failed to initialize performance and cleanup", error);
 });
-
+app.set('trust proxy', true);
 app.get("/health", function (req, res) {
   if (isReady) {
     res.send("healthy");
@@ -76,19 +82,17 @@ app.get("/health", function (req, res) {
   }
 });
 
+app.use(express.static(path.join(__dirname, "../../ui/dist")));
+app.get("/oauth/:aggregator/redirect_from/", oauthRedirectHandler);
+app.all("/webhook/:aggregator/*", webhookHandler);
+app.use(contextHandler);
+app.post(`${INSTRUMENTATION_URL}/userId/:userId`, instrumentationHandler);
+
 useUserEndpoints(app);
 useDataEndpoints(app);
-
-app.all("/webhook/:aggregator/*", webhookHandler);
-app.get("/oauth/:aggregator/redirect_from/", oauthRedirectHandler);
-
-app.use(express.static(path.join(__dirname, "../../ui/dist")));
-
 useAuthentication(app);
 
 app.get("/widget", widgetHandler);
-
-app.use(contextHandler);
 
 useConnect(app);
 usePerformanceEndpoints(app);

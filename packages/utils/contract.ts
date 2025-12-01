@@ -133,8 +133,8 @@ export interface CreateConnectionRequest {
 }
 
 export interface PostMessageEventData {
-  memberConnected?: object;
-  memberStatusUpdate?: object;
+  memberConnected?: any;
+  memberStatusUpdate?: any;
 }
 
 export interface ConnectionContext {

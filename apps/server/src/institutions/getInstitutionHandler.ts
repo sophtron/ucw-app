@@ -16,6 +16,7 @@ import {
   getAggregatorOverrideFromContext,
   getJobTypesFromContext,
   setAggregatorOnContext,
+  setInstitutionNameOnContext,
   setResolvedUserIdOnContext,
 } from "../shared/utils/context";
 import { debug } from "../infra/logger";
@@ -61,6 +62,7 @@ export const getInstitutionHandler = async (req: Request, res: Response) => {
     });
 
     const name = resolvedInstitution.name;
+    setInstitutionNameOnContext({name, req});
 
     res.send({
       guid: inst.id,
