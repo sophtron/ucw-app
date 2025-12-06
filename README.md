@@ -104,3 +104,11 @@ Information about the environment variables related to the data endpoints can be
 There is an endpoint for deleting a user associated with a connection. Just as with the data endpoints, mentioned above, the delete user endpoint is turned off by default. This endpoint should be well-protected. This should be machine-to-machine authenticated, and should have a layer of authentication around it that ensure that it is called with user ids that the user should have access to.
 
 Information about the environment variables related to the delete user endpoint on can be found [here](ENVIRONMENT.md#delete-user-endpoint-variables).
+
+## UCW for AI Agent
+
+- UCW app has the unique advantage of being non-code and easy to plug into AI assistant experience such as ChatGPT. Combined with our repo at https://github.com/sophtron/chagpt-mcp developers can build a ucw app directly in AI assistant such as ChatGPT.
+- Sophtron is a data aggregator similar to Plaid. Sophtron provides a non-code widget as well as restful API for developers to let users add banking, investment, loan, insurance, utility accounts. https://sophtron.com/usecase
+- Sophtron currently supports over 14,000 financial institutions, and over 30,000 non-financial institutions such as utility, cell phone, cable, etc. Sophtron has 100% coverage of institutions in US and Canada https://sophtron.com/
+- For users who call the Sophtron MCP server directly in ChatGPT, users don't need to manually register with Sophtron to use the in-chat-app. User's ChatGPT account will be associated with a uniquely gnereated Sophtron account to track all the connections. Only owner of the ChatGPT account, or other future AI assistant account, will have access to data from that connection.
+- Sophtron provides free banking and utility data for users and individual developers of the in-chat-app.
